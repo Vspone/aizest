@@ -172,7 +172,7 @@ const faqItems = [
   },
   {
     name: `Is ${name} worth it?`,
-    acceptedAnswer: { text: discontinued ? `${name} is no longer available. The platform shut down and the official site is offline — see the recommended alternatives on this page.` : `${name} has a rating of ${rating}/5 on AI Zest. ${rating >= 4.5 ? 'It is highly rated for its documented features and published benchmarks relative to other tools in its category.' : rating >= 4.0 ? 'It is a solid choice with good reviews from users.' : 'It has average ratings — consider trying the free tier first.'} Visit the official website to explore pricing and start a free trial if available.` }
+    acceptedAnswer: { text: discontinued ? `${name} is no longer available. The platform shut down and the official site is offline — see the recommended alternatives on this page.` : `${name} has a rating of ${rating}/5 on AI Zest. ${rating >= 4.5 ? 'It is highly rated for its documented capabilities, pricing and cited user reports relative to other tools in its category.' : rating >= 4.0 ? 'It is a solid choice based on its documented features and pricing.' : 'It has average ratings — consider trying the free tier first.'} Visit the official website to explore pricing and start a free trial if available.` }
   },
 ];
 
@@ -185,6 +185,9 @@ const reviewBody = `${name} is an AI ${categoryLabels[category]?.toLowerCase() |
   + ` Features include: ${topFeatures}. See the full review above for detailed analysis, pricing, and alternatives.`;
 
 const reviewDate = last_verified ? last_verified.toISOString().split('T')[0] : '2026-01-01';
+// Offer validity must never become a stale claim: always roll forward to end of next year.
+const _d = new Date();
+const priceValidUntil = `${_d.getFullYear() + 1}-12-31`;
 
 // JSON-LD SoftwareApplication Schema with Review
 const jsonLd = JSON.stringify(
@@ -217,13 +220,7 @@ const jsonLd = JSON.stringify(
           "@type": "Offer",
           "price": pricing.replace(/^Free\s*\/\s*/, '').replace(/^From\s*/, '').trim() || 'Free',
           "priceCurrency": "USD",
-          "priceValidUntil": "2027-12-31"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": rating,
-          "bestRating": 5,
-          "worstRating": 1
+          "priceValidUntil": priceValidUntil
         },
         "review": {
           "@type": "Review",

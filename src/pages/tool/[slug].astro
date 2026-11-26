@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import { ELEVENLABS_PRICING, SYNTHESIA_PRICING, SUBMAGIC_PRICING } from '../../data/product-facts';
+import { comparisonsForTool, comparisonsByCategory } from '../../data/comparison-pages';
 
 export async function getStaticPaths() {
   const tools = await getCollection('tools');
@@ -13,6 +14,20 @@ export async function getStaticPaths() {
 const { tool } = Astro.props;
 const { Content } = await render(tool);
 const { name, slug, description, website, pricing: pricingRaw, affiliate_url, rating, features, pricing_tiers: tiersRaw, pros, cons, category, needs_vps, last_verified, affiliate = false, discontinued = false, discontinued_date, discontinued_note, successor } = tool.data;
+
+/**
+ * Related comparison pages, derived rather than hand-listed.
+ * Tool-specific comparisons come first, then same-category ones as filler.
+ * 2026-11-26: the old block was a hand-maintained category switch, and five live
+ * comparison pages (invideo-vs-capcut, perplexity-vs-chatgpt, runway-vs-pika,
+ * grammarly-vs-quillbot-vs-prowritingaid, writesonic-vs-jasper) were never added
+ * to it, leaving them with a single inbound link sitewide.
+ */
+const toolComparisons = comparisonsForTool(slug);
+const relatedComparisons = [
+  ...toolComparisons,
+  ...comparisonsByCategory(category).filter((c) => !toolComparisons.some((t) => t.slug === c.slug)),
+].slice(0, 3);
 
 /**
  * Prices for the three tools we have an affiliate relationship with come from
@@ -487,15 +502,10 @@ const breadcrumbJsonLd = JSON.stringify({
             <div>
               <p class="text-xs text-gray-400 mb-1.5 uppercase tracking-wider font-medium">Comparisons</p>
               <div class="space-y-1.5">
-                {category === 'writing' && <><a href="/chatgpt-vs-claude-vs-gemini" class="block text-sm text-[#3B82F6] hover:underline">ChatGPT vs Claude vs Gemini →</a><a href="/jasper-vs-writesonic-vs-copyai" class="block text-sm text-[#3B82F6] hover:underline">Jasper vs Writesonic vs Copy.ai →</a></>}
-                {category === 'image' && <><a href="/midjourney-vs-dalle-vs-stable-diffusion" class="block text-sm text-[#3B82F6] hover:underline">Midjourney vs DALL-E vs SD →</a><a href="/midjourney-vs-flux" class="block text-sm text-[#3B82F6] hover:underline">Midjourney vs Flux →</a></>}
-                {category === 'video' && <><a href="/runway-vs-kling" class="block text-sm text-[#3B82F6] hover:underline">Runway vs Kling →</a><a href="/heygen-vs-synthesia" class="block text-sm text-[#3B82F6] hover:underline">HeyGen vs Synthesia →</a></>}
-                {category === 'audio' && <><a href="/elevenlabs-vs-murf-vs-speechify" class="block text-sm text-[#3B82F6] hover:underline">ElevenLabs vs Murf vs Speechify →</a><a href="/descript-vs-podcastle-vs-veed" class="block text-sm text-[#3B82F6] hover:underline">Descript vs Podcastle vs VEED →</a></>}
-                {category === 'coding' && <><a href="/copilot-vs-cursor" class="block text-sm text-[#3B82F6] hover:underline">Copilot vs Cursor →</a><a href="/bolt-vs-lovable" class="block text-sm text-[#3B82F6] hover:underline">Bolt vs Lovable →</a></>}
-                {category === 'productivity' && <><a href="/notion-vs-clickup-vs-gamma" class="block text-sm text-[#3B82F6] hover:underline">Notion AI vs ClickUp vs Gamma →</a><a href="/zapier-vs-make" class="block text-sm text-[#3B82F6] hover:underline">Zapier vs Make →</a></>}
-                {category === 'design' && <><a href="/canva-vs-firefly-vs-recraft" class="block text-sm text-[#3B82F6] hover:underline">Canva AI vs Adobe Firefly vs Recraft →</a><a href="/uizard-vs-canva" class="block text-sm text-[#3B82F6] hover:underline">Uizard vs Canva →</a></>}
-                {category === 'marketing' && <><a href="/semrush-vs-ahrefs" class="block text-sm text-[#3B82F6] hover:underline">Semrush vs Ahrefs →</a><a href="/jasper-vs-writesonic-vs-copyai" class="block text-sm text-[#3B82F6] hover:underline">Jasper vs Writesonic vs Copy.ai →</a></>}
-                {!['writing','image','video','audio','coding','productivity','design','marketing'].includes(category) && <><a href="/compare" class="block text-sm text-[#3B82F6] hover:underline">View all comparisons →</a></>}
+                {relatedComparisons.map((c) => (
+                  <a href={`/${c.slug}`} class="block text-sm text-[#3B82F6] hover:underline">{c.label} →</a>
+                ))}
+                {relatedComparisons.length === 0 && <a href="/compare" class="block text-sm text-[#3B82F6] hover:underline">View all comparisons →</a>}
               </div>
               <a href={`/alternatives/${slug}`} class="block text-sm text-[#3B82F6] hover:underline mt-3 font-medium">{name} Alternatives →</a>
             </div>

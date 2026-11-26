@@ -1,9 +1,14 @@
 ---
+import { comparisonsByCategory, audienceGuides } from '../data/comparison-pages';
+
 export interface Props {
   category: string;
 }
 
 const { category } = Astro.props;
+// 对比页与角色向指南都从 src/data/comparison-pages.ts 取，不再手写分类 switch。
+const comparisons = comparisonsByCategory(category).slice(0, 5);
+const guides = audienceGuides(category);
 ---
 
 <div class="not-prose mt-10 p-5 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700">
@@ -28,21 +33,16 @@ const { category } = Astro.props;
     <div>
       <p class="text-xs text-gray-400 mb-1.5 uppercase tracking-wider font-medium">⚖️ Comparisons</p>
       <div class="space-y-1.5">
-        {category === 'writing' && <><a href="/chatgpt-vs-claude-vs-gemini" class="block text-sm text-[#3B82F6] hover:underline">ChatGPT vs Claude vs Gemini →</a><a href="/jasper-vs-writesonic-vs-copyai" class="block text-sm text-[#3B82F6] hover:underline">Jasper vs Writesonic vs Copy.ai →</a><a href="/claude-vs-deepseek" class="block text-sm text-[#3B82F6] hover:underline">Claude vs DeepSeek →</a></>}
-        {category === 'image' && <><a href="/midjourney-vs-dalle-vs-stable-diffusion" class="block text-sm text-[#3B82F6] hover:underline">Midjourney vs DALL-E vs SD →</a><a href="/midjourney-vs-flux" class="block text-sm text-[#3B82F6] hover:underline">Midjourney vs Flux →</a><a href="/canva-vs-firefly-vs-recraft" class="block text-sm text-[#3B82F6] hover:underline">Canva AI vs Adobe Firefly vs Recraft →</a></>}
-        {category === 'video' && <><a href="/runway-vs-kling" class="block text-sm text-[#3B82F6] hover:underline">Runway vs Kling →</a><a href="/heygen-vs-synthesia" class="block text-sm text-[#3B82F6] hover:underline">HeyGen vs Synthesia →</a><a href="/descript-vs-podcastle-vs-veed" class="block text-sm text-[#3B82F6] hover:underline">Descript vs Podcastle vs VEED →</a></>}
-        {category === 'audio' && <><a href="/elevenlabs-vs-murf-vs-speechify" class="block text-sm text-[#3B82F6] hover:underline">ElevenLabs vs Murf vs Speechify →</a><a href="/descript-vs-podcastle-vs-veed" class="block text-sm text-[#3B82F6] hover:underline">Descript vs Podcastle vs VEED →</a></>}
-        {category === 'coding' && <><a href="/copilot-vs-cursor" class="block text-sm text-[#3B82F6] hover:underline">Copilot vs Cursor →</a><a href="/bolt-vs-lovable" class="block text-sm text-[#3B82F6] hover:underline">Bolt vs Lovable →</a><a href="/cursor-vs-windsurf" class="block text-sm text-[#3B82F6] hover:underline">Cursor vs Windsurf →</a></>}
-        {category === 'productivity' && <><a href="/notion-vs-clickup-vs-gamma" class="block text-sm text-[#3B82F6] hover:underline">Notion AI vs ClickUp vs Gamma →</a><a href="/zapier-vs-make" class="block text-sm text-[#3B82F6] hover:underline">Zapier vs Make →</a></>}
-        {category === 'design' && <><a href="/canva-vs-firefly-vs-recraft" class="block text-sm text-[#3B82F6] hover:underline">Canva AI vs Adobe Firefly vs Recraft →</a><a href="/uizard-vs-canva" class="block text-sm text-[#3B82F6] hover:underline">Uizard vs Canva →</a></>}
-        {category === 'marketing' && <><a href="/semrush-vs-ahrefs" class="block text-sm text-[#3B82F6] hover:underline">Semrush vs Ahrefs →</a><a href="/jasper-vs-writesonic-vs-copyai" class="block text-sm text-[#3B82F6] hover:underline">Jasper vs Writesonic vs Copy.ai →</a></>}
-        {!['writing','image','video','audio','coding','productivity','design','marketing','data','business'].includes(category) && <a href="/compare" class="block text-sm text-[#3B82F6] hover:underline">View all comparisons →</a>}
+        {comparisons.map((c) => (
+          <a href={`/${c.slug}`} class="block text-sm text-[#3B82F6] hover:underline">{c.label} →</a>
+        ))}
+        {comparisons.length === 0 && <a href="/compare" class="block text-sm text-[#3B82F6] hover:underline">View all comparisons →</a>}
       </div>
     </div>
     <div>
       <p class="text-xs text-gray-400 mb-1.5 uppercase tracking-wider font-medium">📝 Reviews</p>
       <div class="space-y-1.5">
-        {category === 'writing' && <><a href="/chatgpt-review" class="block text-sm text-[#3B82F6] hover:underline">ChatGPT Review →</a><a href="/claude-review" class="block text-sm text-[#3B82F6] hover:underline">Claude Review →</a><a href="/gemini-review" class="block text-sm text-[#3B82F6] hover:underline">Gemini Review →</a><a href="/deepseek-review" class="block text-sm text-[#3B82F6] hover:underline">DeepSeek Review →</a><a href="/writesonic-review" class="block text-sm text-[#3B82F6] hover:underline">Writesonic Review →</a></>}
+        {category === 'writing' && <><a href="/chatgpt-review" class="block text-sm text-[#3B82F6] hover:underline">ChatGPT Review →</a><a href="/claude-review" class="block text-sm text-[#3B82F6] hover:underline">Claude Review →</a><a href="/perplexity-review" class="block text-sm text-[#3B82F6] hover:underline">Perplexity Review →</a><a href="/gemini-review" class="block text-sm text-[#3B82F6] hover:underline">Gemini Review →</a><a href="/deepseek-review" class="block text-sm text-[#3B82F6] hover:underline">DeepSeek Review →</a><a href="/writesonic-review" class="block text-sm text-[#3B82F6] hover:underline">Writesonic Review →</a></>}
         {category === 'image' && <><a href="/midjourney-review" class="block text-sm text-[#3B82F6] hover:underline">Midjourney Review →</a><a href="/canva-review" class="block text-sm text-[#3B82F6] hover:underline">Canva Review →</a></>}
         {category === 'video' && <><a href="/runway-review" class="block text-sm text-[#3B82F6] hover:underline">Runway Review →</a><a href="/heygen-review" class="block text-sm text-[#3B82F6] hover:underline">HeyGen Review →</a><a href="/capcut-review" class="block text-sm text-[#3B82F6] hover:underline">CapCut Review →</a><a href="/synthesia-review" class="block text-sm text-[#3B82F6] hover:underline">Synthesia Review →</a><a href="/descript-review" class="block text-sm text-[#3B82F6] hover:underline">Descript Review →</a></>}
         {category === 'audio' && <><a href="/elevenlabs-review" class="block text-sm text-[#3B82F6] hover:underline">ElevenLabs Review →</a><a href="/descript-review" class="block text-sm text-[#3B82F6] hover:underline">Descript Review →</a></>}
@@ -56,4 +56,14 @@ const { category } = Astro.props;
       </div>
     </div>
   </div>
+  {guides.length > 0 && (
+    <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+      <p class="text-xs text-gray-400 mb-2 uppercase tracking-wider font-medium">🎯 Buyer guides</p>
+      <div class="flex flex-wrap gap-2">
+        {guides.map((g) => (
+          <a href={`/${g.slug}`} class="text-xs px-2.5 py-1 rounded-full border border-gray-200 dark:border-gray-700 text-[#3B82F6] hover:border-[#3B82F6]/50 hover:underline">{g.label} →</a>
+        ))}
+      </div>
+    </div>
+  )}
 </div>

@@ -1,0 +1,249 @@
+---
+import { ELEVENLABS_PRICING, SYNTHESIA_PRICING, SUBMAGIC_PRICING } from '../data/product-facts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleWrap from '../components/ArticleWrap.astro';
+import AffiliateBtn from '../components/AffiliateBtn.astro';
+import RelatedContent from '../components/RelatedContent.astro';
+
+const description = "The faceless YouTube stack for 2026: scripting, AI voiceover, b-roll or avatars, editing, Shorts repurposing and thumbnails — vendor pricing checked.";
+const canonical = "/best-ai-tools-for-faceless-youtube-2026";
+
+// Sum of the three published monthly list prices — derived so the "full stack"
+// total cannot drift if a vendor changes a plan price.
+const monthly = (p: string) => Number(p.replace(/[^0-9.]/g, ''));
+const STACK_TOTAL =
+  '$' + (monthly(ELEVENLABS_PRICING.starter.price) + monthly(SYNTHESIA_PRICING.starter.price) + monthly(SUBMAGIC_PRICING.starter.price));
+
+const articleLd = {
+  "@type": "Article",
+  "headline": "Best AI Tools for Faceless YouTube 2026: The Full Stack",
+  "description": description,
+  "datePublished": "2026-11-26",
+  "dateModified": "2026-11-26",
+  "author": { "@type": "Organization", "name": "AI Zest" },
+  "publisher": { "@type": "Organization", "name": "AI Zest", "url": "https://aizest.net" }
+};
+
+const breadcrumbLd = {
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aizest.net/" },
+    { "@type": "ListItem", "position": 2, "name": "Best AI Tools for Faceless YouTube 2026", "item": "https://aizest.net/best-ai-tools-for-faceless-youtube-2026" }
+  ]
+};
+
+const faqLd = {
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What tools do you actually need for a faceless YouTube channel?",
+      "acceptedAnswer": { "@type": "Answer", "text": `Six jobs, not six tools if you can overlap them: a script, a voice, visuals, an edit, short-form repurposing and a thumbnail. The minimum working stack is a chat assistant for scripting, an AI voice for narration, free stock footage for visuals, a free editor such as CapCut for assembly, and Canva for thumbnails. ElevenLabs Starter at ${ELEVENLABS_PRICING.starter.price} (${ELEVENLABS_PRICING.starter.annual} billed yearly) is the first upgrade most creators make, because the free tier does not include a commercial licence.` }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the ElevenLabs free plan for a monetized channel?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No — the free plan is limited to 10,000 credits a month and does not include a commercial licence. Starter is the first tier that grants one, at " + ELEVENLABS_PRICING.starter.price + " (" + ELEVENLABS_PRICING.starter.annual + " billed yearly) for " + ELEVENLABS_PRICING.starter.credits + " credits a month, which ElevenLabs' own pricing table converts to roughly 30 minutes of text-to-speech. Per-character billing means a 1,500-word script costs far fewer credits than an hour of narrated audiobook." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to disclose that my faceless video uses AI?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sometimes. YouTube's own help documentation says disclosure is required when AI content makes a real person appear to say or do something they did not, alters footage of a real event or place, creates a realistic scene that did not happen, or generates music that is the main focus of the video. The same document lists cases that do not require disclosure, including script outlines, captions, thumbnails, beauty and colour filters, and cloning your own voice for voiceovers. Synthetic narration over clearly non-real footage is not in either list, so the defensible default is to declare AI use in the upload flow and label it in the description." }
+    },
+    {
+      "@type": "Question",
+      "name": "Synthesia or HeyGen for a faceless presenter?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Both put a talking avatar on screen without a camera. Synthesia's free Basic tier gives 500 credits a month with a watermark and 9 avatars, and Starter at " + SYNTHESIA_PRICING.starter.price + " removes the watermark, unlocks 125+ avatars and 1,250 credits — its pricing page converts that to roughly 12 minutes of video a month. HeyGen is the closer fit if you want a personal cloned avatar from a short recording. Compare them on our HeyGen vs Synthesia page before paying for either." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Submagic worth it if the video is already edited?",
+      "acceptedAnswer": { "@type": "Answer", "text": `It depends on whether you repurpose long videos into Shorts. Submagic does word-level captions and Magic Clips in one app: Starter is ${SUBMAGIC_PRICING.starter.price} (${SUBMAGIC_PRICING.starter.annual} billed yearly) for ${SUBMAGIC_PRICING.starter.creditsNum} credits, which Submagic converts to about ${SUBMAGIC_PRICING.starter.videos} captioned videos or 5 Magic Clips, with each source video capped at ${SUBMAGIC_PRICING.starter.maxLength}. If you only ever publish long-form and never cut vertical clips, CapCut's free tier already covers cutting and captions.` }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a faceless video take to produce with this stack?",
+      "acceptedAnswer": { "@type": "Answer", "text": "There is no honest single number, because it depends on script length, voice re-records and how many revisions the edit needs. What can be said is which steps are serial: the script must exist before the voiceover, the voiceover before the edit, and the edit before Shorts repurposing. The tool choice mainly shortens the voice and caption steps — it does not remove the scripting or the review pass." }
+    }
+  ]
+};
+
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [articleLd, breadcrumbLd, faqLd] });
+---
+<BaseLayout title="Best AI Tools for Faceless YouTube 2026: Full Stack — AI Zest" {description} {canonical} type="article" {jsonLd}>
+  <ArticleWrap>
+
+<h1>Best AI Tools for Faceless YouTube 2026: The Full Stack</h1>
+<p><em>Last updated: November 26, 2026 · Prices and plan limits checked against vendor pricing pages on November 26, 2026</em></p>
+
+<p>A faceless channel is not one product category. It is a pipeline: something has to write the script, something has to say it, something has to show it, something has to cut it, and something has to turn the finished episode into vertical clips. Most "best AI tools" lists rank tools inside one stage and leave you to discover that the stages do not connect.</p>
+
+<p>This page is organised by stage instead. Each stage lists the options we can verify against vendor documentation, what the free tier actually includes, and where the plan limit bites first. Two of the entries matter more than the rest: the voice decides whether viewers stay, and the licence on that voice decides whether you can monetize at all.</p>
+
+<p>Every price below comes from the vendor's own pricing page on November 26, 2026, and is written as a starting point — plan names change more often than prices do, so check the linked page before you subscribe.</p>
+
+<div class="not-prose my-8 p-6 rounded-xl bg-gradient-to-br from-rose-50 to-orange-50 dark:from-rose-900/10 dark:to-orange-900/10 border border-gray-200 dark:border-gray-700">
+  <p class="text-sm font-medium text-gray-900 dark:text-white mb-3">🔑 Quick Verdict — one pick per stage</p>
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-gray-200 dark:border-gray-600">
+        <th class="text-left py-2 font-medium text-gray-700 dark:text-gray-300">Stage</th>
+        <th class="text-left py-2 font-medium text-gray-700 dark:text-gray-300">Job</th>
+        <th class="text-left py-2 font-medium text-gray-700 dark:text-gray-300">Pick</th>
+        <th class="text-left py-2 font-medium text-gray-700 dark:text-gray-300">Entry cost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-gray-100 dark:border-gray-700"><td class="py-2"><strong>1. Script</strong></td><td class="py-2">Outline, hooks, retention beats</td><td class="py-2"><a href="/tool/chatgpt">ChatGPT</a></td><td class="py-2">Free tier</td></tr>
+      <tr class="border-b border-gray-100 dark:border-gray-700"><td class="py-2"><strong>2. Voice</strong></td><td class="py-2">Consistent narration</td><td class="py-2"><a href="/tool/elevenlabs">ElevenLabs</a></td><td class="py-2">{ELEVENLABS_PRICING.entry}</td></tr>
+      <tr class="border-b border-gray-100 dark:border-gray-700"><td class="py-2"><strong>3. Visuals</strong></td><td class="py-2">B-roll, stills or an avatar</td><td class="py-2"><a href="/tool/capcut">Stock + CapCut</a> / <a href="/tool/synthesia">Synthesia</a></td><td class="py-2">Free stock / {SYNTHESIA_PRICING.starter.price}</td></tr>
+      <tr class="border-b border-gray-100 dark:border-gray-700"><td class="py-2"><strong>4. Edit</strong></td><td class="py-2">Cut, caption, export</td><td class="py-2"><a href="/tool/capcut">CapCut</a></td><td class="py-2">Free</td></tr>
+      <tr class="border-b border-gray-100 dark:border-gray-700"><td class="py-2"><strong>5. Shorts</strong></td><td class="py-2">Long video → vertical clips</td><td class="py-2"><a href="/tool/submagic">Submagic</a></td><td class="py-2">{SUBMAGIC_PRICING.entry}</td></tr>
+      <tr><td class="py-2"><strong>6. Thumbnail</strong></td><td class="py-2">Click-through asset</td><td class="py-2"><a href="/tool/canva">Canva</a></td><td class="py-2">Free tier</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="not-prose my-8 p-4 rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700">
+  <p class="text-sm text-gray-600 dark:text-gray-400"><strong>📋 How these were assessed:</strong> Plan prices, credit allowances, export caps and licence terms were read from each vendor's pricing page and help documentation on the date shown above. This is a research-based comparison — we do not claim to have run our own render-time benchmarks, and no page on this site carries a hands-on tested label.</p>
+</div>
+
+<h2>1. Script and research — ChatGPT (free tier is enough)</h2>
+<p>Faceless channels live or die on the script, because there is no face, no charisma and no b-roll budget to carry a weak opening. The scripting job is narrow: pick an angle that a search query already implies, write the first 30 seconds as a promise, then keep the middle from sagging.</p>
+<p>ChatGPT's free tier handles outlining, hook variation and rewriting at a length that fits a 10–15 minute video. <a href="/claude-review">Claude</a> is the better reader of long source material when the episode is built on a document, and <a href="/gemini-review">Gemini</a> is worth using when the research starts inside Google's ecosystem. All three are competent at this; switching between them costs nothing and solves more problems than any prompt template.</p>
+<p><strong>What to watch:</strong> a generated script will confidently state numbers that were never checked. For a faceless channel whose entire value is narration, that is the one error that readers hear immediately. Keep a rule: any figure in the script must have a source in the same document as the script.</p>
+
+<h2>2. Voiceover — ElevenLabs, and the licence detail most guides skip</h2>
+<p>This is the stage that decides whether the channel sounds like a channel or like a phone menu. ElevenLabs is the default choice because the voice library is large, the same voice can be reused across hundreds of videos, and the pronunciation of names and acronyms can be corrected instead of re-recorded.</p>
+<p>The part that matters commercially sits in the tier table, not the demo: <strong>the free plan does not include a commercial licence.</strong> Ten thousand credits a month is enough to test voices and cut a pilot, but publishing monetized content on it is outside the terms. Starter is the first tier that grants a commercial licence, at {ELEVENLABS_PRICING.starter.price} ({ELEVENLABS_PRICING.starter.annual} billed yearly) for {ELEVENLABS_PRICING.starter.credits} credits a month; ElevenLabs' own comparison table converts that to roughly 30 minutes of finished text-to-speech. Creator at {ELEVENLABS_PRICING.creator.price} ({ELEVENLABS_PRICING.creator.annual} billed yearly) raises it to {ELEVENLABS_PRICING.creator.credits} credits and is the first tier with Professional Voice Cloning.</p>
+<p>Credits are billed per character for text-to-speech, so the cost scales with script length rather than video length. An 8-minute episode narrated at a normal pace is roughly 1,100–1,400 words; an hour of audiobook is roughly 9,000. That difference is what separates a $6 plan that comfortably fits a weekly channel from a plan sized for a publishing operation.</p>
+
+<table>
+<thead><tr><th>Narration quality</th><th>Voice consistency</th><th>Language coverage</th><th>Licence on entry tier</th><th>Value</th></tr></thead>
+<tbody><tr><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐⭐⭐</td><td>Paid tiers only</td><td>⭐⭐⭐⭐</td></tr></tbody>
+</table>
+
+<table>
+<thead><tr><th>Pros</th><th>Cons</th></tr></thead>
+<tbody>
+<tr><td>✔ One voice reused across an entire channel</td><td>✘ Free tier has no commercial licence</td></tr>
+<tr><td>✔ Pronunciation controls instead of re-records</td><td>✘ Billed per character, so long scripts add up</td></tr>
+<tr><td>✔ Voice cloning on Starter and above</td><td>✘ Unused credits expire — rollover is capped</td></tr>
+<tr><td>✔ Chapter-level regeneration without redoing the whole file</td><td>✘ Emotional range is narrower than a skilled human read</td></tr>
+</tbody>
+</table>
+
+<p><strong>Who it's for:</strong> any channel that publishes narrated video on a schedule and needs the same narrator every week.</p>
+<p><AffiliateBtn slug="elevenlabs" text="Try ElevenLabs free" loc="faceless-voice" /> <a href="/elevenlabs-review">Full ElevenLabs review →</a></p>
+
+<h2>3. Visuals — three routes, in ascending cost</h2>
+<p>Faceless does not mean still. Something has to fill the timeline while the voice talks, and there are three honest options.</p>
+
+<h3>Route A: free stock footage (Pexels, Pixabay)</h3>
+<p>Both libraries are free for commercial use with no attribution required, under licences that carve out a few things worth knowing: neither allows selling an unmodified copy, and neither can be used to imply endorsement by the people or brands shown. That still makes them the cheapest legal way to fill a timeline. The trade-off is repetition — the most-searched clips appear in dozens of channels, and viewers who watch several videos in one niche notice. Mixing two libraries plus screen recordings cuts the effect.</p>
+
+<h3>Route B: generated stills (Midjourney, Leonardo)</h3>
+<p>For explainers about abstract or historical subjects, a consistent set of generated stills with slow pans reads as intentional art direction rather than stock. <a href="/tool/midjourney">Midjourney</a> remains the strongest at a coherent visual style; <a href="/tool/leonardo">Leonardo</a> is the cheaper route with more control over output size. Both are paid, so this route assumes you already have a voice budget.</p>
+
+<h3>Route C: an avatar presenter (Synthesia, HeyGen)</h3>
+<p>If the channel's format is a person explaining something — a course, a product walkthrough, a news recap — an avatar is the closest substitute for filming. Synthesia's Basic tier is free with 500 credits a month, a watermark and 9 avatars; Starter at {SYNTHESIA_PRICING.starter.price} ({SYNTHESIA_PRICING.starter.annual} billed yearly) removes the watermark, unlocks 125+ avatars and raises the allowance to {SYNTHESIA_PRICING.starter.credits} credits, which its pricing page converts to about 12 minutes of video a month. <a href="/tool/heygen">HeyGen</a> is the alternative when you specifically want a personal avatar cloned from your own recording — its free tier allows 3 watermarked videos a month of up to one minute each, and Creator at $29/mo ($24 billed yearly) removes the branding, raises the cap to 30 minutes and adds 600 credits.</p>
+<p><strong>What to watch:</strong> avatars read as corporate training to some audiences. They work best when the script is genuinely instructional and worst when the format is opinion or commentary — a synthetic face delivering takes is the combination viewers distrust most.</p>
+<p><a href="/heygen-vs-synthesia">HeyGen vs Synthesia compared →</a> · <a href="/synthesia-review">Synthesia review →</a></p>
+
+<h2>4. Assembly — CapCut is the free default, Descript is the transcript shortcut</h2>
+<p>Cutting b-roll to a voiceover does not need an AI editor. CapCut's free tier covers a multi-track timeline, auto-captions and vertical export, which is the whole job for most faceless formats. The paid tiers buy effects, stock and export options rather than the core edit.</p>
+<p><a href="/tool/descript">Descript</a> is the better fit when the source is a talking recording — an interview, a webinar, a screen-share — because editing happens by deleting words from a transcript instead of scrubbing a waveform. For a purely scripted voiceover, the transcript advantage mostly disappears.</p>
+<p><strong>What to watch:</strong> export resolution and frame rate are gated by tier on every tool in this list. Check the export spec on the plan you intend to buy, not the one on the marketing page.</p>
+<p><a href="/capcut-review">CapCut review →</a> · <a href="/descript-review">Descript review →</a></p>
+
+<h2>5. Shorts — Submagic for captions plus clips, OpusClip for volume</h2>
+<p>Vertical repurposing is the highest-leverage step in the pipeline: one long episode becomes five to ten Shorts, and the Shorts are what bring new subscribers. The two tools solve it differently.</p>
+<p><a href="/tool/submagic">Submagic</a> handles word-level animated captions and Magic Clips in one place, with publishing to TikTok and Reels from the editor. The credit maths is the thing to read: Starter is {SUBMAGIC_PRICING.starter.price} ({SUBMAGIC_PRICING.starter.annual} billed yearly) for {SUBMAGIC_PRICING.starter.creditsNum} credits, which Submagic converts to about {SUBMAGIC_PRICING.starter.videos} captioned videos or 5 Magic Clips, and each source video is capped at {SUBMAGIC_PRICING.starter.maxLength}. Pro ({SUBMAGIC_PRICING.pro.price}, or {SUBMAGIC_PRICING.pro.annual} billed yearly) raises the cap to {SUBMAGIC_PRICING.pro.maxLength} and the allowance to {SUBMAGIC_PRICING.pro.creditsNum} credits (about {SUBMAGIC_PRICING.pro.videos} videos or 15 clips). A Magic Clip costs more credits than a plain captioned video, so a plan sized for captioning is not automatically sized for clipping.</p>
+<p><a href="/tool/opus-clip">OpusClip</a> takes the opposite approach: you upload one long video and it selects highlights automatically, ranking them by a predicted virality score. Its free tier exports with a watermark and keeps imported media for three days; Starter at $15/mo removes the watermark, adds the virality score and extends the export window to 30 days. It is the right choice when the bottleneck is choosing which moments to cut, not captioning them.</p>
+<p><a href="/submagic-review">Submagic review →</a> · <a href="/best-ai-video-editors-for-shorts-2026">Best AI video editors for Shorts →</a></p>
+
+<h2>6. Thumbnails — Canva, because it is a template problem</h2>
+<p>Thumbnail work is repetition with small variation: same layout, same font, new face-pose or still, new three-word promise. That is a template problem, and <a href="/tool/canva">Canva</a>'s free tier solves it without a design tool. The paid tier is worth it only when you need brand kits, or background removal at volume.</p>
+<p><strong>What to watch:</strong> a thumbnail built from an AI-generated still of a person implies a person exists in the video. For a faceless channel, that mismatch is the fastest way to lose trust in the first five seconds.</p>
+<p><a href="/canva-review">Canva review →</a> · <a href="/canva-pricing">Canva pricing explained →</a></p>
+
+<h2>Three stacks at three budgets</h2>
+<p>List prices only, as published on November 26, 2026 — promotions and first-month discounts are excluded on purpose, because they expire and the stack does not.</p>
+
+<table>
+<thead><tr><th>Stack</th><th>What's in it</th><th>Monthly list cost</th><th>Where it breaks</th></tr></thead>
+<tbody>
+<tr><td><strong>Zero-cost pilot</strong></td><td>ChatGPT free · ElevenLabs free · Pexels/Pixabay · CapCut free · Canva free</td><td>$0</td><td>No commercial licence on the voice, so this is for testing format, not for publishing a monetized channel</td></tr>
+<tr><td><strong>Publishable minimum</strong></td><td>ChatGPT free · ElevenLabs Starter · free stock · CapCut free · Canva free</td><td>{ELEVENLABS_PRICING.starter.price}</td><td>Shorts are cut by hand; no avatar, so no on-screen presenter format</td></tr>
+<tr><td><strong>Full faceless stack</strong></td><td>ElevenLabs Starter · Synthesia Starter · Submagic Starter · free stock · Canva free</td><td>{STACK_TOTAL}</td><td>Credit caps, not features: 2-minute source videos on Submagic Starter, ~12 minutes of avatar video a month on Synthesia Starter</td></tr>
+</tbody>
+</table>
+
+<p>The {STACK_TOTAL} figure is simple addition of three published monthly prices ({ELEVENLABS_PRICING.starter.price} + {SYNTHESIA_PRICING.starter.price} + {SUBMAGIC_PRICING.starter.price}). It says nothing about value for money — a channel that publishes one video a month should not buy three plans, and a channel that publishes daily will outgrow all of them.</p>
+
+<h2>Side-by-side comparison</h2>
+<table>
+<thead><tr><th>Tool</th><th>Stage</th><th>Free tier</th><th>Entry price</th><th>Billing model</th></tr></thead>
+<tbody>
+<tr><td><a href="/tool/chatgpt">ChatGPT</a></td><td>Script</td><td>Yes</td><td>Free</td><td>Subscription</td></tr>
+<tr><td><a href="/tool/elevenlabs">ElevenLabs</a></td><td>Voice</td><td>Yes, non-commercial</td><td>{ELEVENLABS_PRICING.starter.price}</td><td>Credits per character</td></tr>
+<tr><td><a href="/tool/synthesia">Synthesia</a></td><td>Avatar video</td><td>Yes, watermarked</td><td>{SYNTHESIA_PRICING.starter.price}</td><td>Credits per minute</td></tr>
+<tr><td><a href="/tool/heygen">HeyGen</a></td><td>Avatar video</td><td>3 videos/mo, watermarked</td><td>$29/mo</td><td>Credits</td></tr>
+<tr><td><a href="/tool/midjourney">Midjourney</a></td><td>Stills</td><td>No</td><td>Paid tiers</td><td>Subscription</td></tr>
+<tr><td><a href="/tool/capcut">CapCut</a></td><td>Editing</td><td>Yes</td><td>Free</td><td>Free + paid upgrades</td></tr>
+<tr><td><a href="/tool/descript">Descript</a></td><td>Editing</td><td>Yes</td><td>Paid tiers</td><td>Subscription</td></tr>
+<tr><td><a href="/tool/submagic">Submagic</a></td><td>Shorts</td><td>Trial only</td><td>{SUBMAGIC_PRICING.starter.price}</td><td>Credits per video</td></tr>
+<tr><td><a href="/tool/opus-clip">OpusClip</a></td><td>Shorts</td><td>Watermarked, 3-day storage</td><td>$15/mo</td><td>Credits per upload</td></tr>
+<tr><td><a href="/tool/canva">Canva</a></td><td>Thumbnails</td><td>Yes</td><td>Free</td><td>Subscription</td></tr>
+</tbody>
+</table>
+
+<h2>What actually breaks faceless channels</h2>
+<p>None of the failure modes below are about tool quality. They are about the fine print that decides whether the finished video can be published, monetized or scaled.</p>
+
+<h3>1. The licence on the free voice</h3>
+<p>A free tier that produces beautiful audio is still a free tier. ElevenLabs' free plan is explicitly non-commercial, which means a channel built on it is built on content it cannot license. This is the single most common false economy in the faceless workflow, because the audio sounds finished.</p>
+
+<h3>2. Watermarks on the avatar</h3>
+<p>Synthesia's Basic tier exports with a watermark. A watermark on a 10-minute explainer is not a cosmetic problem — it is a permanent visual that signals "trial" to every viewer.</p>
+
+<h3>3. Source-length caps when repurposing</h3>
+<p>Submagic's Starter tier accepts source videos up to {SUBMAGIC_PRICING.starter.maxLength}; a 40-minute podcast has to be pre-cut before it will fit. Checking the cap before paying is cheaper than discovering it on upload day.</p>
+
+<h3>4. Credit conversions that differ per action</h3>
+<p>Captions and Magic Clips do not cost the same number of credits. Vendors publish both conversions, but only on the pricing page — a plan sized on captioning math will run short the first month you use clip selection.</p>
+
+<h3>5. AI disclosure requirements</h3>
+<p>YouTube's own help documentation states that creators must disclose AI-generated or meaningfully AI-altered content that appears realistic. Its listed cases include making a real person appear to say something they did not, altering footage of a real event or place, generating a realistic scene that did not occur, and AI-generated music that is the main focus of the video. The same document lists cases that do not require disclosure, including script outlines, captions, thumbnails, colour and beauty filters, and cloning your own voice for voiceovers.</p>
+<p>Synthetic narration over clearly non-real footage sits between the two lists. The conservative reading is to declare AI use in the upload flow and let the label appear in the description — the documentation states that disclosing AI content alone does not limit a video's audience or its eligibility to earn. This is a summary of a published policy, not legal advice; read the source page before you publish a series.</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>What tools do you actually need for a faceless YouTube channel?</h3>
+<p>Six jobs, not six tools if you can overlap them: script, voice, visuals, edit, Shorts repurposing and thumbnail. The minimum working stack is a chat assistant, an AI voice, free stock footage, CapCut for assembly and Canva for thumbnails.</p>
+
+<h3>Can I use the ElevenLabs free plan for a monetized channel?</h3>
+<p>No. The free plan is capped at {ELEVENLABS_PRICING.free.credits} credits a month and does not include a commercial licence. Starter at {ELEVENLABS_PRICING.starter.price} is the first tier that grants one.</p>
+
+<h3>Do I have to disclose that my faceless video uses AI?</h3>
+<p>Sometimes — the trigger is realistic AI-generated or altered content, plus AI music as the main focus. Scripts, captions, thumbnails and filters are explicitly listed as not requiring disclosure. Declaring AI use in the upload flow is the safe default for synthetic narration.</p>
+
+<h3>Synthesia or HeyGen for a faceless presenter?</h3>
+<p>Synthesia is cheaper to start ({SYNTHESIA_PRICING.entry} with a watermark on Basic, {SYNTHESIA_PRICING.starter.price} to remove it). HeyGen is the closer fit if you want a personal avatar cloned from your own recording. <a href="/heygen-vs-synthesia">Full comparison →</a></p>
+
+<h3>Is Submagic worth it if the video is already edited?</h3>
+<p>Only if you also publish vertical clips. For long-form-only channels, CapCut's free tier covers cutting and captions; Submagic's value is combining word-level captions with automatic clip selection.</p>
+
+<h3>Does a faceless channel need an avatar at all?</h3>
+<p>No. Most faceless formats — explainers, listicles, documentary-style narration, screen recordings — never show a person. An avatar is worth paying for only when the format itself is "someone explaining something on camera".</p>
+
+<h2>How We Evaluate</h2>
+<p>Every plan price, credit allowance, export cap and licence statement on this page was read from the vendor's own pricing page or help documentation on the date shown at the top. Where a vendor publishes a credit-to-output conversion, we quote the vendor's figure rather than calculating our own. We do not present lab-style render benchmarks, because we have not run them, and no page on AI Zest carries a hands-on tested label.</p>
+<p>Affiliate relationships never determine position or verdict. Tools we earn from are marked with a disclosure on the page; tools we do not earn from are covered on the same terms and earn us nothing.</p>
+
+<p><em>Related reading: <a href="/best-ai-tools-for-youtube-creators-2026">Best AI tools for YouTube creators</a> · <a href="/best-ai-avatar-video-generators-2026">Best AI avatar video generators</a> · <a href="/best-ai-video-editors-for-shorts-2026">Best AI video editors for Shorts</a> · <a href="/best-ai-voice-generators-2026">Best AI voice generators</a></em></p>
+
+<RelatedContent category="video" />
+
+  </ArticleWrap>
+</BaseLayout>

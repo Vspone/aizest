@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleWrap from '../components/ArticleWrap.astro';
+import AffiliateBtn from '../components/AffiliateBtn.astro';
+import RelatedContent from '../components/RelatedContent.astro';
+import { ELEVENLABS_PRICING, SUBMAGIC_PRICING } from '../data/product-facts';
+
+const articleLd = {
+  "@type": "Article",
+  "headline": "The Cheapest AI Video Workflow for Creators in 2026",
+  "description": "A complete script-to-short workflow priced stage by stage, with list prices verified on vendor pages on 27 November 2026 — including the $0 stack, the $25/month stack and the annual-billing maths.",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": { "@type": "Organization", "name": "AI Zest" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Zest",
+    "logo": { "@type": "ImageObject", "url": "https://aizest.net/logo.png" }
+  }
+};
+
+const breadcrumbLd = {
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aizest.net/" },
+    { "@type": "ListItem", "position": 2, "name": "Cheapest AI Video Workflow 2026", "item": "https://aizest.net/cheapest-ai-video-workflow-2026" }
+  ]
+};
+
+const faqLd = {
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the cheapest complete AI video workflow in 2026?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The cheapest paid workflow that still produces watermark-free, publishable shorts is two subscriptions: ElevenLabs Starter for voice at $6/month, and Submagic Starter for captions and editing at $19/month — $25/month total, or $17/month ($204/year) if both are billed annually. A fully free version of the same pipeline exists but carries a watermark, a 3-day export window on the free clipping tier, and no commercial licence for generated voice." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it cheaper to pay monthly or annually?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Annually, if you know you will keep both tools for a year. ElevenLabs Starter drops from $6/month to $5/month billed yearly ($60/year) and Submagic Starter drops from $19/month to $12/month billed yearly ($144/year). Together that is $204/year instead of $300/year on monthly billing — a $96 saving, about 32%." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a paid clipping tool?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not at first. OpusClip's free tier covers 60 credits a month with watermarked exports and clips that stop being exportable after 3 days, which is enough to test whether automated clip selection suits your footage. Its Starter tier is $15/month (monthly billing only) when the watermark and the 3-day window become the bottleneck." }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I not pay for early on?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Three things: a design subscription for thumbnails (Canva's free plan covers basic thumbnail work; Pro is $18/month), an avatar or AI-presenter plan (Synthesia starts at $19/month and only pays off for training or corporate video), and a second clipping tool while the first one is still unproven." }
+    }
+  ]
+};
+
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [articleLd, breadcrumbLd, faqLd] });
+const title = "Cheapest AI Video Workflow 2026: Priced Stage by Stage — AI Zest";
+const description = "Script to short, priced stage by stage: the $0 stack, the $25/month stack, annual-billing maths and what to skip. Vendor list prices verified 27 November 2026.";
+const canonical = "/cheapest-ai-video-workflow-2026";
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} type="article" jsonLd={jsonLd}>
+  <nav class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-6" aria-label="Breadcrumb">
+    <a href="/" class="hover:text-[#3B82F6]">Home</a>
+    <span>/</span>
+    <span class="text-gray-900 dark:text-white font-medium">Cheapest AI Video Workflow</span>
+  </nav>
+
+  <ArticleWrap>
+    <h1>The Cheapest AI Video Workflow for Creators in 2026</h1>
+    <p><em>Last updated: November 27, 2026</em></p>
+
+    <p>"Cheapest" is easy to claim and hard to verify, so here is the rule this page uses: <strong>a workflow counts only if it can take an idea to a publishable, watermark-free short</strong> — script, voice, footage, edit, captions, thumbnail. Trial prices, first-month promos and regional discounts are excluded. Every number below was read from the vendor's own pricing page on <strong>27 November 2026</strong>, and the annual-billing totals were calculated, not estimated.</p>
+
+    <p>Two stacks come out of that: a free one that genuinely works until the limits bite, and a $25/month one that removes those limits. Everything beyond that is optional.</p>
+
+    <div class="not-prose my-8 p-6 rounded-xl bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/10 dark:to-purple-900/10 border border-gray-200 dark:border-gray-700">
+      <p class="text-sm font-medium text-gray-900 dark:text-white mb-2">🔑 Quick Verdict</p>
+      <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+        <li><strong>Cheapest that works:</strong> $0/month — free script + free stock + OpusClip free tier + Canva free. You pay in watermarks and a 3-day export window.</li>
+        <li><strong>Cheapest that looks professional:</strong> <strong>$25/month</strong> — ElevenLabs Starter ({ELEVENLABS_PRICING.starter.price}) for voice + Submagic Starter ({SUBMAGIC_PRICING.starter.price}) for captions and editing.</li>
+        <li><strong>Same stack billed yearly:</strong> <strong>$17/month, $204/year</strong> — a $96 saving over monthly billing.</li>
+      </ul>
+    </div>
+
+    <h2>Stage by Stage: What Each Step Costs</h2>
+    <p>The pipeline has six stages. Only two of them are worth paying for at the start, and they are the two that show up in the finished video.</p>
+
+    <table>
+      <thead><tr><th>Stage</th><th>Free option</th><th>Paid step-up</th><th>Price checked 27 Nov 2026</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Script</strong></td><td>ChatGPT or Claude free tier</td><td>Any paid chat plan</td><td>$0 — a short script fits free-tier limits</td></tr>
+        <tr><td><strong>2. Voice</strong></td><td>Your own recording</td><td><a href="/tool/elevenlabs">ElevenLabs</a> Starter</td><td>{ELEVENLABS_PRICING.starter.price} or {ELEVENLABS_PRICING.starter.annual} billed yearly; free tier 10,000 credits/mo <em>without</em> a commercial licence</td></tr>
+        <tr><td><strong>3. Footage</strong></td><td>Pexels, Pixabay, your own b-roll</td><td>Stock subscription</td><td>$0 — both libraries are free for commercial use under their own licences</td></tr>
+        <tr><td><strong>4. Edit + captions</strong></td><td>Free editors (watermarked exports on premium features)</td><td><a href="/tool/submagic">Submagic</a> Starter</td><td>{SUBMAGIC_PRICING.starter.price} or {SUBMAGIC_PRICING.starter.annual} billed yearly; 45 credits = 15 videos or 5 Magic Clips, 2-minute cap</td></tr>
+        <tr><td><strong>5. Clip discovery</strong></td><td><a href="/tool/opus-clip">OpusClip</a> free tier</td><td>OpusClip Starter</td><td>$0 with watermark and 3-day export window · Starter $15/mo (monthly only)</td></tr>
+        <tr><td><strong>6. Thumbnail</strong></td><td>Canva free</td><td>Canva Pro</td><td>$18/mo (a 50%-off first-three-months promo runs for new monthly subscribers; promos excluded from this page's totals)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The $0 Stack — and Exactly Where It Breaks</h2>
+    <p>A free pipeline is not a myth. Script in a free chat model, pull footage from Pexels or Pixabay, cut it in a free editor, let OpusClip's free tier find candidates, and build the thumbnail in Canva free. Total: $0/month.</p>
+    <p>Three documented limits decide when that stops being enough:</p>
+    <ul>
+      <li><strong>Watermarks.</strong> OpusClip's free tier exports with a watermark; removing it is a paid feature.</li>
+      <li><strong>A 3-day export window.</strong> OpusClip states that after 3 days free-tier clips are no longer exportable. If your posting schedule is weekly, you will re-render constantly.</li>
+      <li><strong>No commercial licence on free voice.</strong> ElevenLabs' free tier does not include a commercial licence — fine for testing, not for monetised channels.</li>
+    </ul>
+    <p>If you publish once a week and nothing is monetised yet, the free stack is genuinely adequate. The moment a channel earns money, the voice licence alone forces an upgrade — which is why the paid stack below starts with voice rather than editing.</p>
+
+    <h2>The $25/Month Stack: Voice + Captions</h2>
+    <p>Two subscriptions cover the two stages that appear in the final video:</p>
+    <table>
+      <thead><tr><th>Item</th><th>Plan</th><th>Monthly</th><th>Billed yearly</th><th>Yearly total</th></tr></thead>
+      <tbody>
+        <tr><td>ElevenLabs</td><td>Starter — 30,000 credits/mo, commercial licence, Instant Voice Cloning</td><td>{ELEVENLABS_PRICING.starter.price}</td><td>{ELEVENLABS_PRICING.starter.annual}</td><td>{ELEVENLABS_PRICING.starter.annual} × 12</td></tr>
+        <tr><td>Submagic</td><td>Starter — 45 credits = 15 videos or 5 Magic Clips, 2-minute cap, no watermark</td><td>{SUBMAGIC_PRICING.starter.price}</td><td>{SUBMAGIC_PRICING.starter.annual}</td><td>$144/yr</td></tr>
+        <tr><td><strong>Total</strong></td><td></td><td><strong>$25/mo</strong></td><td><strong>$17/mo</strong></td><td><strong>$204/yr</strong></td></tr>
+      </tbody>
+    </table>
+    <p>Monthly billing totals <strong>$300/year</strong>. Annual billing totals <strong>$204/year</strong> — a <strong>$96 saving, or about 32%</strong>. That is the whole arbitrage: pay a year up front on the two tools you use every week, and keep everything else free.</p>
+
+    <h2>Cost Per Video</h2>
+    <p>Subscription prices hide the number that actually matters. Submagic's Starter tier includes 45 credits, which its pricing page translates as 15 videos or 5 Magic Clips:</p>
+    <table>
+      <thead><tr><th>Submagic plan</th><th>Monthly price</th><th>Videos included</th><th>Cost per video (monthly)</th><th>Cost per video (yearly billing)</th></tr></thead>
+      <tbody>
+        <tr><td>Starter</td><td>{SUBMAGIC_PRICING.starter.price}</td><td>15</td><td>$1.27</td><td>$0.80</td></tr>
+        <tr><td>Pro</td><td>{SUBMAGIC_PRICING.pro.price}</td><td>40</td><td>$0.98</td><td>$0.48</td></tr>
+      </tbody>
+    </table>
+    <p>So the real question is not "$19 or $39" but "do I publish more than fifteen videos a month". Below that line, Starter is the cheaper plan per video in absolute spend; above it, Pro halves the unit cost and lifts the video length cap from 2 minutes to 5.</p>
+
+    <h2>When a Third Tool Stops Being Cheap</h2>
+    <p>Adding OpusClip's Starter tier ($15/month, monthly billing only) takes the stack to $40/month, or $480/year. Adding OpusClip Pro on annual billing ($14.50/month, $174/year) takes ElevenLabs + Submagic + OpusClip to <strong>$31.50/month, $378/year</strong>.</p>
+    <p>That is still cheap for a channel earning from its output — but it is no longer the cheapest workflow, it is a workflow with a clipping engine bolted on. The test: if you are not publishing at least four long videos a month, clip discovery has nothing to chew on and the money is better spent on the editing tier you already use.</p>
+
+    <h2>What to Skip Until Revenue Arrives</h2>
+    <ul>
+      <li><strong>Design subscriptions for thumbnails.</strong> Canva's free plan covers basic thumbnails; Pro is $18/month and mostly buys AI features and premium assets you do not need for a 1280×720 still.</li>
+      <li><strong>AI presenter platforms.</strong> <a href="/tool/synthesia">Synthesia</a> starts at <a href="/synthesia-review">$19/mo</a> and only earns its place for training, corporate or multilingual explainer video — not for faceless shorts built from stock footage.</li>
+      <li><strong>A second clipping tool.</strong> Two tools that both shortlist clips is the most common waste in creator stacks.</li>
+      <li><strong>Annual plans before month three.</strong> The 32% saving is real, but only if you are still publishing in month twelve.</li>
+    </ul>
+
+    <h2>Final Verdict</h2>
+    <p>The cheapest credible AI video workflow in 2026 is <strong>$25/month</strong> — ElevenLabs Starter for a licensed voice and Submagic Starter for captions, zooms and editing — or <strong>$17/month billed annually</strong>. Everything else in the pipeline can stay free until volume justifies it, and the free stack is adequate for a channel that has not monetised yet.</p>
+    <p>If you are still choosing the editing tool itself, start with <a href="/submagic-vs-opus-clip">Submagic vs OpusClip</a>; if you are building the channel around this stack, the <a href="/best-ai-tools-for-faceless-youtube-2026">faceless YouTube pipeline</a> maps the same six stages to specific jobs.</p>
+
+    <div class="not-prose my-8 p-6 rounded-xl bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-900/10 dark:to-blue-900/10 border border-gray-200 dark:border-gray-700">
+      <p class="text-sm font-medium text-gray-900 dark:text-white mb-4">The two paid pieces of the stack</p>
+      <div class="flex flex-wrap items-center gap-3">
+        <AffiliateBtn slug="elevenlabs" text="Try ElevenLabs" loc="workflow-cta" />
+        <AffiliateBtn slug="submagic" text="Try Submagic" loc="workflow-cta" />
+      </div>
+    </div>
+
+    <RelatedContent category="video" />
+    <p><em>Disclosure: Some links on this page are affiliate links. If you buy through them we may earn a commission at no extra cost to you. Prices are list prices in USD excluding tax, verified on vendor pricing pages on 27 November 2026, and can change without notice.</em></p>
+  </ArticleWrap>
+</BaseLayout>

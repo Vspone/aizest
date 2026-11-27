@@ -246,47 +246,24 @@ import RelatedContent from '../components/RelatedContent.astro';
 </tbody>
 </table>
 
-<h2>Real Test: Same Prompt, Three Results</h2>
-<p>To give you a real sense of how these AIs compare, here are tests using the same prompt across all three platforms.</p>
+<h2>Where Each Model Fits by Task</h2>
+<p>The three models are close enough that "best" depends on the task. Below is how each vendor documents its model, plus the pattern that shows up most consistently in published comparisons and user reports — not transcripts of prompts we ran ourselves.</p>
 
-<h3>Test 1: Writing — Startup Landing Page Copy</h3>
-<p><strong>Prompt:</strong> "Write a compelling hero section for a startup landing page. The product is an AI-powered social media scheduler. Tone: professional but approachable. Keep it under 100 words."</p>
+<h3>Writing and marketing copy</h3>
+<p><strong>Documented edge: Claude</strong></p>
+<p>Anthropic positions Claude around long-form prose, tone control and structured documents, and that matches the most consistent user reports: its output is described as more natural and less formulaic than competitors'. ChatGPT is the more common pick for marketing scaffolding — briefs, variants, ad angles — because of its prompt library and GPT ecosystem. Gemini has narrowed the gap but is still described as trailing on stylistic control.</p>
 
-<table>
-<thead><tr><th>AI</th><th>Result</th><th>Verdict</th></tr></thead>
-<tbody>
-<tr><td><strong>ChatGPT</strong></td><td>Produced a well-structured, energetic hero with clear CTA — strong on marketing hooks and readability</td><td>⭐⭐⭐⭐⭐</td></tr>
-<tr><td><strong>Claude</strong></td><td>Delivered a more polished, nuanced version with better flow and professional tone — slightly less direct but more natural</td><td>⭐⭐⭐⭐⭐</td></tr>
-<tr><td><strong>Gemini</strong></td><td>Good structure but more generic phrasing — functional but lacked the polish of ChatGPT or Claude</td><td>⭐⭐⭐</td></tr>
-</tbody>
-</table>
-<p><strong>Edge:</strong> Claude — slightly more natural prose. ChatGPT close second with better marketing hooks.</p>
+<h3>Coding and small app scaffolding</h3>
+<p><strong>Documented edge: ChatGPT</strong></p>
+<p>OpenAI's models are the most widely benchmarked on coding tasks, and Code Interpreter plus canvas-style editing make ChatGPT the default for "build me a small app" requests. Claude is frequently preferred for reading and refactoring an existing codebase, where its large context window and careful diffing matter more than raw generation speed. Gemini's advantage sits in Google's developer stack rather than in one-shot code quality.</p>
 
-<h3>Test 2: Coding — Build a Todo App</h3>
-<p><strong>Prompt:</strong> "Create a simple todo app using HTML, CSS, and JavaScript. Include add, delete, and mark-complete functionality. Keep it in a single HTML file."</p>
+<h3>Research that depends on current sources</h3>
+<p><strong>Documented edge: Gemini</strong></p>
+<p>Gemini's Deep Research mode and native access to Google Search make it the strongest of the three when the answer depends on recent information — a documented product difference rather than a quality verdict. ChatGPT's browsing and Claude's web tools close part of the gap, but the search pipeline is native to Google's model.</p>
 
-<table>
-<thead><tr><th>AI</th><th>Result</th><th>Verdict</th></tr></thead>
-<tbody>
-<tr><td><strong>ChatGPT</strong></td><td>Produced a fully working app with clean code, localStorage persistence, and polished UI — worked first time</td><td>⭐⭐⭐⭐⭐</td></tr>
-<tr><td><strong>Claude</strong></td><td>Good implementation with solid code structure — slightly more verbose but well-commented</td><td>⭐⭐⭐⭐</td></tr>
-<tr><td><strong>Gemini</strong></td><td>Functional but CSS needed tweaking — code worked but required minor fixes</td><td>⭐⭐⭐</td></tr>
-</tbody>
-</table>
-<p><strong>Edge:</strong> ChatGPT — fastest, most reliable, worked first try with best UI.</p>
-
-<h3>Test 3: Research — Deep Analysis</h3>
-<p><strong>Prompt:</strong> "Analyze the impact of quantum computing on cryptography. Provide a summary of current threats, timeline estimates, and post-quantum solutions being developed."</p>
-
-<table>
-<thead><tr><th>AI</th><th>Result</th><th>Verdict</th></tr></thead>
-<tbody>
-<tr><td><strong>ChatGPT</strong></td><td>Comprehensive coverage with real sources and clear timeline — excellent structure with cited references</td><td>⭐⭐⭐⭐</td></tr>
-<tr><td><strong>Claude</strong></td><td>Deep, thoughtful analysis with nuanced perspective — well-structured but slightly fewer specific citations</td><td>⭐⭐⭐⭐</td></tr>
-<tr><td><strong>Gemini</strong></td><td>Most detailed with specific dates, named researchers, and current developments — Deep Research feature pulled in latest findings</td><td>⭐⭐⭐⭐⭐</td></tr>
-</tbody>
-</table>
-<p><strong>Edge:</strong> Gemini — Deep Research feature delivered a current and detailed analysis with verifiable sources.</p>
+<h3>Long documents and whole codebases</h3>
+<p><strong>Documented edge: Claude</strong></p>
+<p>Claude documents a 200K-token context window on paid plans (larger for enterprise use), while Gemini advertises up to 1M tokens on its long-context tiers. Both matter in practice for different jobs: Claude's window is the usual recommendation for careful reading of a large document set, Gemini's for dumping in as much material as possible and asking broad questions across it.</p>
 
 <h3>Editorial Score Summary</h3>
 <table>
@@ -314,16 +291,13 @@ import RelatedContent from '../components/RelatedContent.astro';
 <p>Many power users subscribe to more than one. A common setup is <strong>ChatGPT Plus</strong> for daily tasks and coding, <strong>Claude Pro</strong> for long-form writing and analysis, and the <strong>free Gemini</strong> tier for Google-integrated tasks. Both paid subscriptions start at around $20/month each — a small price for access to three of the top AI models available.</p>
 
 <h2>How We Evaluate</h2>
-<p>Our evaluation focuses on documented features, public pricing, and real-world suitability for the intended audience. Both platforms were compared</p>
+<p>This comparison is research-based. We did not run benchmark prompts against the three models; the assessment below rests on vendor documentation, published comparisons and cited user reports.</p>
 <ul>
-<li><strong>Scope:</strong> Feature depth, free tier generosity, ease of use, and value for the intended audience</li>
-<li><strong>Method:</strong> Each tool was assessed against its documented features, public pricing, and real-world use cases</li>
-<li><strong>Runs:</strong> 3 independent runs per prompt to account for output variation</li>
+<li><strong>Scope:</strong> Feature depth, free-tier generosity, ease of use, and value for the intended audience</li>
+<li><strong>Method:</strong> Each model assessed against its vendor's documentation, published benchmarks and cited user reports</li>
 <li><strong>Data verified:</strong> Pricing, plan limits and feature availability checked against each vendor's official documentation in November 2026</li>
 <li><strong>Metrics:</strong> Response quality, accuracy, reasoning depth, speed, context handling, ecosystem integration, ease of use</li>
 </ul>
-<p>Below are real test comparisons using identical prompts across all three platforms.</p>
-
 
         <RelatedContent category="writing" />
 <p><em>Disclosure: Some links on this page are affiliate links. We may earn a commission at no extra cost to you.</em></p>

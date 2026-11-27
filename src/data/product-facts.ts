@@ -119,23 +119,23 @@ export const SYNTHESIA_PRICING = {
  * Submagic — plans and allowances
  * Verified 2026-11-18 against https://www.submagic.co/pricing
  *
- * Monthly list prices are not printed directly on the page; they are confirmed
- * by the advertised annual savings: (39-23)x12 = $192, (69-41)x12 = $336,
- * (19-12)x12 = $84. All three reconcile, so the monthly figures below are the
- * vendor's own numbers rather than an estimate.
+ * The pricing page now prints both monthly list price and the yearly-billing
+ * rate (Starter $19 -> $12/mo on $144/yr, Pro $39 -> $19/mo on $228/yr,
+ * Business $69 -> $27/mo on $324/yr). Re-verified 2026-11-27: Pro and Business
+ * yearly rates moved down from the earlier $23/$41 figures.
  *
  * No watermark on any paid tier. No permanent free plan — the trial is the only
  * no-card entry point. Video length is 2/5/30 minutes by tier.
  * ──────────────────────────────────────────────────────────────────────────── */
 const SUB_PLANS = {
-  starter: { price: '$19/mo', amount: '$19', annual: '$12/mo', annualAmount: '$12', credits: '45 credits = 15 videos or 5 Magic Clips', creditsNum: '45', videos: '15', maxLength: '2 min' },
-  pro: { price: '$39/mo', amount: '$39', annual: '$23/mo', annualAmount: '$23', credits: '120 credits = 40 videos or 15 Magic Clips', creditsNum: '120', videos: '40', maxLength: '5 min' },
-  business: { price: '$69/mo', amount: '$69', annual: '$41/mo', annualAmount: '$41', credits: '300 credits = 100 videos or 37 Magic Clips', creditsNum: '300', videos: '100', maxLength: '30 min' },
+  starter: { price: '$19/mo', amount: '$19', annual: '$12/mo', annualAmount: '$12', annualTotal: '$144/yr', credits: '45 credits = 15 videos or 5 Magic Clips', creditsNum: '45', videos: '15', maxLength: '2 min' },
+  pro: { price: '$39/mo', amount: '$39', annual: '$19/mo', annualAmount: '$19', annualTotal: '$228/yr', credits: '120 credits = 40 videos or 15 Magic Clips', creditsNum: '120', videos: '40', maxLength: '5 min' },
+  business: { price: '$69/mo', amount: '$69', annual: '$27/mo', annualAmount: '$27', annualTotal: '$324/yr', credits: '300 credits = 100 videos or 37 Magic Clips', creditsNum: '300', videos: '100', maxLength: '30 min' },
 } as const;
 
 export const SUBMAGIC_PRICING = {
   ...SUB_PLANS,
-  verified: '2026-11-18',
+  verified: '2026-11-27',
   source: 'https://www.submagic.co/pricing',
 
   summary: `Starter ${SUB_PLANS.starter.price} · Pro ${SUB_PLANS.pro.price} · Business ${SUB_PLANS.business.price} (yearly ${SUB_PLANS.starter.annual}, ${SUB_PLANS.pro.annual}, ${SUB_PLANS.business.annual})`,
@@ -152,5 +152,5 @@ export const SUBMAGIC_PRICING = {
 export const PRICE_ALLOWLIST = {
   ElevenLabs: ['$0', '$6', '$5', '$22', '$18.33', '$99', '$82.50', '$299', '$249.17', '$990', '$825'],
   Synthesia: ['$0', '$9', '$19', '$14', '$168', '$49', '$89', '$59', '$708'],
-  Submagic: ['$0', '$19', '$12', '$39', '$23', '$69', '$41'],
+  Submagic: ['$0', '$19', '$12', '$39', '$69', '$27', '$144', '$228', '$324'],
 } as const;

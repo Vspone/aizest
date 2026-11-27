@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleWrap from '../components/ArticleWrap.astro';
+import AffiliateBtn from '../components/AffiliateBtn.astro';
+import RelatedContent from '../components/RelatedContent.astro';
+import { SUBMAGIC_PRICING } from '../data/product-facts';
+
+const articleLd = {
+  "@type": "Article",
+  "headline": "Submagic vs OpusClip 2026: Clipping Engine or Editing Suite?",
+  "description": "Submagic vs OpusClip compared on clip discovery, caption control, editing depth, free tiers and pricing. Both plans verified against vendor pricing pages on 27 November 2026.",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "author": { "@type": "Organization", "name": "AI Zest" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Zest",
+    "logo": { "@type": "ImageObject", "url": "https://aizest.net/logo.png" }
+  }
+};
+
+const breadcrumbLd = {
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aizest.net/" },
+    { "@type": "ListItem", "position": 2, "name": "Submagic vs OpusClip 2026", "item": "https://aizest.net/submagic-vs-opus-clip" }
+  ]
+};
+
+const faqLd = {
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Submagic or OpusClip better for turning long videos into shorts?",
+      "acceptedAnswer": { "@type": "Answer", "text": "OpusClip is built around clip discovery: it accepts long footage from 10+ sources on paid plans, scores candidate clips for predicted performance and adds animated captions automatically. Submagic offers Magic Clips inside a broader editing app, so it finds fewer automated candidates but gives you a full timeline, animated caption presets and b-roll tools for polishing each clip." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Submagic have a free plan?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Submagic's pricing page lists three paid tiers starting at $19/month (Starter), with no permanent free plan. OpusClip does have a free tier: 60 credits per month, watermark on exports, no editing tools, and clips become non-exportable after 3 days." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which one is cheaper, Submagic or OpusClip?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Entry price is lower at OpusClip ($15/month Starter, monthly billing only) than Submagic ($19/month Starter). On annual billing Submagic starts at $12/month ($144/year) while OpusClip's Starter has no annual option — its annual plan is Pro at $14.50/month ($174/year). Cheapest access to either is OpusClip's free tier, which carries a watermark and a 3-day export window." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can both tools caption and remove silence?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Both list AI captions and silence/filler removal. Submagic's captions are the centrepiece of the product, with animated keyword-highlighting presets and brand templates; OpusClip offers animated captions in 20+ languages and, on Pro, custom fonts and speech enhancement." }
+    }
+  ]
+};
+
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [articleLd, breadcrumbLd, faqLd] });
+const title = "Submagic vs OpusClip 2026: Clipping Engine or Editing Suite? — AI Zest";
+const description = "Submagic vs OpusClip: clip discovery, caption control, editing depth, free tiers and verified pricing. Which short-form tool fits your workflow in 2026?";
+const canonical = "/submagic-vs-opus-clip";
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} type="article" jsonLd={jsonLd}>
+  <nav class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-6" aria-label="Breadcrumb">
+    <a href="/" class="hover:text-[#3B82F6]">Home</a>
+    <span>/</span>
+    <span class="text-gray-900 dark:text-white font-medium">Submagic vs OpusClip</span>
+  </nav>
+
+  <ArticleWrap>
+    <h1>Submagic vs OpusClip 2026: Clipping Engine or Editing Suite?</h1>
+    <p><em>Last updated: November 27, 2026</em></p>
+
+    <p>Submagic and OpusClip both promise the same outcome — more short clips out of the footage you already have — but they get there from opposite directions. OpusClip is a clipping engine: you hand it a long video and it proposes short candidates, each scored for predicted performance. Submagic is a short-form editing suite: captions, zooms, b-roll and Magic Clips live inside one timeline you control.</p>
+
+    <p>That difference decides most of the choice. This comparison covers where each one is documented to be stronger, what the free tiers actually allow, and what each costs at the plans most creators buy. All prices below were checked against the vendors' own pricing pages on <strong>27 November 2026</strong>.</p>
+
+    <div class="not-prose my-8 p-6 rounded-xl bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/10 dark:to-purple-900/10 border border-gray-200 dark:border-gray-700">
+      <p class="text-sm font-medium text-gray-900 dark:text-white mb-2">🔑 Quick Verdict</p>
+      <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+        <li><strong>Choose OpusClip if:</strong> the bottleneck is finding clips. You publish from podcasts, streams or webinars and want candidates ranked before you open an editor.</li>
+        <li><strong>Choose Submagic if:</strong> the bottleneck is polish. You already know which 30 seconds you want and need caption design, zooms, silence cuts and b-roll in one place.</li>
+        <li><strong>Bottom line:</strong> OpusClip wins clip discovery and the free tier; Submagic wins editing control and caption craft. OpusClip's free plan is the cheaper way to start, Submagic's Starter tier is the cheaper way to look professional.</li>
+      </ul>
+    </div>
+
+    <h2>Two Different Centres of Gravity</h2>
+
+    <h3>Submagic: the short-form editing suite</h3>
+    <p><strong>Rating: 4.5/5 · <a href="/tool/submagic">Tool profile →</a> · <a href="/submagic-review">Full review →</a></strong></p>
+    <p>Submagic is organised around what happens <em>after</em> you pick a clip. Its documented feature set is caption-first: AI auto captions with animated, keyword-highlighted presets, auto zooms, silence and bad-take removal, a b-roll and sound-effects library (Storyblocks on Pro and above), and text-based trimming. Magic Clips — its long-to-short feature — sits alongside those tools rather than being the whole product, and higher tiers add AI eye contact, video translation and AI actors.</p>
+    <p>Publishing is built in, with direct posting to social platforms plus basic analytics. There is no permanent free plan; the entry point is the paid Starter tier.</p>
+    <p><strong>Best for:</strong> creators who publish short-form weekly and want a consistent caption look across every clip<br/><strong>Pricing:</strong> Starter {SUBMAGIC_PRICING.starter.price} · Pro {SUBMAGIC_PRICING.pro.price} · Business {SUBMAGIC_PRICING.business.price} (annual billing from {SUBMAGIC_PRICING.starter.annual})</p>
+
+    <h3>OpusClip: the clipping engine</h3>
+    <p><strong>Rating: 4.5/5 · <a href="/tool/opus-clip">Tool profile →</a></strong></p>
+    <p>OpusClip starts from the transcript. You upload long footage — its Pro plan lists input from 10+ sources — and it proposes short candidates with a Virality Score, adds animated captions in 20+ languages, reframes to vertical automatically and can auto-post to YouTube Shorts, TikTok and Instagram Reels. A capable editor, filler and silence removal, and brand kits are included from the Starter tier up; Pro adds virality hooks, motion graphics, AI b-roll, multi-aspect export and export to Premiere Pro or DaVinci Resolve.</p>
+    <p>It is also the only one of the two with a real free tier, though the free tier is deliberately limited: 60 credits a month, watermarked exports, no editing, and clips stop being exportable after 3 days.</p>
+    <p><strong>Best for:</strong> podcasters, streamers and marketers with more raw footage than time to scrub it<br/><strong>Pricing:</strong> Free · Starter $15/mo (monthly billing only) · Pro $29/mo or $14.50/mo billed annually ($174/yr)</p>
+
+    <h2>Head-to-Head at a Glance</h2>
+
+    <table>
+      <thead><tr><th>Criterion</th><th>Submagic</th><th>OpusClip</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Core job</strong></td><td>Edit and caption short clips</td><td>Find short clips in long video</td></tr>
+        <tr><td><strong>Long → short automation</strong></td><td>⭐⭐⭐⭐ Magic Clips</td><td>⭐⭐⭐⭐⭐ Virality Score + auto candidates</td></tr>
+        <tr><td><strong>Caption design control</strong></td><td>⭐⭐⭐⭐⭐ Animated presets, keyword highlight</td><td>⭐⭐⭐⭐ 20+ languages, custom fonts on Pro</td></tr>
+        <tr><td><strong>Timeline editing depth</strong></td><td>⭐⭐⭐⭐⭐ Text-based trimming, zooms, b-roll</td><td>⭐⭐⭐⭐ Editor + filler removal; stronger on Pro</td></tr>
+        <tr><td><strong>Free tier</strong></td><td>❌ None — paid from {SUBMAGIC_PRICING.starter.price}</td><td>✅ 60 credits/mo, watermarked, 3-day export window</td></tr>
+        <tr><td><strong>Team features</strong></td><td>Brand kit + templates; credits per member</td><td>Pro: 2 seats, 2 brand kits, 6 social accounts</td></tr>
+        <tr><td><strong>Entry price</strong></td><td>{SUBMAGIC_PRICING.starter.price} ({SUBMAGIC_PRICING.starter.annual} billed yearly)</td><td>$15/mo · annual from $14.50/mo (Pro)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Difference 1: Finding the Clip vs Finishing It</h2>
+    <p><strong>Edge: OpusClip (discovery) / Submagic (finishing)</strong></p>
+    <p>This is the structural difference, not a quality judgement. OpusClip's product is the decision of <em>which</em> moment to cut: it reads the transcript, proposes clips, scores them, and lets you accept or reject. If your source material is a two-hour podcast, that step is where most of the time goes, and OpusClip automates it.</p>
+    <p>Submagic's Magic Clips does clip long video too, but the product's centre is the clip you have already chosen. Where it earns its money is the ten minutes after: caption style, zoom rhythm, dead-air removal, b-roll. If you cut clips by hand from footage you know well, that is the more useful half of the workflow.</p>
+
+    <h2>Difference 2: Caption Craft</h2>
+    <p><strong>Edge: Submagic</strong></p>
+    <p>Captions are Submagic's flagship feature, and its pricing page sells them that way: animated presets with keyword highlighting, templates, brand kits, and per-word timing control in the editor. For creators whose channel look depends on a recognisable caption style, this is the main reason to pick it.</p>
+    <p>OpusClip's captions are good and genuinely multilingual — animated captions in 20+ languages with emoji and keyword highlighting, plus custom fonts on Pro — but they read as an automatic layer rather than a design surface. If you want the caption to look like your brand, Submagic gives you more levers.</p>
+
+    <h2>Difference 3: The Editing Timeline</h2>
+    <p><strong>Edge: Submagic</strong></p>
+    <p>Submagic's editor is built for short-form pace: text-based trimming (delete a word, delete that audio), auto zooms, bad-take and silence removal, transitions, sound effects, background music, b-roll, and AI eye contact on higher tiers. It behaves like an editor that happens to have AI in it.</p>
+    <p>OpusClip's editor is competent and improving — its Pro tier adds motion graphics, viral hooks, AI b-roll and multi-aspect export, and it can hand a project to Premiere Pro or DaVinci Resolve if you want a desktop finish. That last feature matters for teams already living in Adobe or Resolve: OpusClip becomes the front half of a professional pipeline rather than the whole tool.</p>
+
+    <h2>Difference 4: The Free Tier</h2>
+    <p><strong>Edge: OpusClip</strong></p>
+    <p>OpusClip's free plan is real, not a trial: 60 credits a month at $0, up to 1080p rendered clips, auto reframe, AI captions with emoji and keyword highlighting — with a watermark, no editing tools, and an explicit limit that clips stop being exportable after 3 days. That 3-day window is the catch most reviews skip; treat the free tier as a monthly sample, not a storage locker.</p>
+    <p>Submagic has no free plan at all. Its entry price is a paid plan, which is a fair reason to test OpusClip first if you are still deciding whether automated clipping fits your workflow.</p>
+
+    <h2>Difference 5: What the Plans Actually Meter</h2>
+    <p><strong>Edge: depends on your output volume</strong></p>
+    <p>The two vendors meter differently, and this is where comparison tables usually go wrong. Submagic counts videos: its Starter tier includes 45 credits, which the pricing page translates as <em>15 videos or 5 Magic Clips</em>, with a 2-minute cap per video. Pro covers 40 videos or 15 Magic Clips with a 5-minute cap; Business covers 100 videos or 37 Magic Clips at 30 minutes.</p>
+    <p>OpusClip counts credits without publishing a per-clip conversion on the pricing page: Starter includes 150 credits a month, Pro includes 3,600 credits over 12 months with unused credits rolling over for two months. Because the units are not the same, don't compare "$19 vs $15" as if they bought the same thing — work out your monthly output first (see the per-video maths in our <a href="/best-ai-video-editors-for-shorts-2026">short-form editors roundup</a>).</p>
+
+    <h2>Difference 6: Publishing and Team Use</h2>
+    <p><strong>Edge: OpusClip on team plumbing, Submagic on single-creator flow</strong></p>
+    <p>Both post directly to TikTok, Reels and Shorts. OpusClip bundles a social scheduler and six social account connections into Pro, along with a two-seat team workspace and two brand kits — useful if more than one person touches the account. Submagic includes direct publishing plus basic analytics and supports brand kits and templates, with credits allocated per member on its tiers.</p>
+    <p>For a solo creator, Submagic's single-app flow (edit → caption → publish → check analytics) is fewer steps. For a small team scheduling across several accounts, OpusClip's workspace and scheduler remove more friction.</p>
+
+    <h2>Pricing Comparison</h2>
+
+    <table>
+      <thead><tr><th>Plan</th><th>Submagic</th><th>OpusClip</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Free</strong></td><td>None (paid entry)</td><td>$0 — 60 credits/mo, watermark, no editing, 3-day export window</td></tr>
+        <tr><td><strong>Entry</strong></td><td>{SUBMAGIC_PRICING.starter.price} — 45 credits = 15 videos or 5 Magic Clips, 2 min max</td><td>$15/mo — 150 credits/mo, watermark removal, editor, 1 brand kit (monthly only)</td></tr>
+        <tr><td><strong>Mid</strong></td><td>{SUBMAGIC_PRICING.pro.price} — 120 credits = 40 videos or 15 Magic Clips, 5 min max</td><td>$29/mo or $14.50/mo billed annually ($174/yr) — 3,600 credits/12 months, 2 seats, 2 brand kits</td></tr>
+        <tr><td><strong>Top</strong></td><td>{SUBMAGIC_PRICING.business.price} — 300 credits = 100 videos or 37 Magic Clips, 30 min max</td><td>Business — custom pricing</td></tr>
+        <tr><td><strong>Annual billing</strong></td><td>{SUBMAGIC_PRICING.starter.annual} / {SUBMAGIC_PRICING.pro.annual} / {SUBMAGIC_PRICING.business.annual}</td><td>Pro only: $14.50/mo ($174/yr)</td></tr>
+      </tbody>
+    </table>
+    <p><em>Prices from submagic.co/pricing and opus.pro/pricing, checked 27 November 2026. Annual rates shown are the per-month equivalent when billed yearly. Plan availability and credit rules can change — confirm on the vendor page before subscribing.</em></p>
+
+    <h2>Which One Should You Choose?</h2>
+    <p><strong>Choose OpusClip if:</strong> your raw material is long-form (podcasts, interviews, streams, webinars) and the hard part is deciding what to cut. The free tier lets you test clip quality at zero cost, and Pro turns it into a team tool with scheduling, brand kits and export to Premiere or Resolve.</p>
+    <p><strong>Choose Submagic if:</strong> you already know what clip you want, and your channel's identity lives in caption style, pacing and b-roll. The editing surface is deeper, the caption presets are the strongest part of the product, and the entry tier covers 15 videos a month without a watermark.</p>
+    <p><strong>Consider both if:</strong> you publish more than fifteen clips a month from long footage. OpusClip's free or Starter tier can shortlist candidates, and Submagic can finish them — though at that point you should price the combination against simply upgrading one tool, because two subscriptions rarely beat one mid-tier plan.</p>
+
+    <h2>Final Verdict</h2>
+    <p>These tools solve different halves of the same job, so the honest answer is not "which is better" but "which half costs you more time". If you lose hours scrubbing a timeline looking for moments, OpusClip's clip discovery is the higher-value purchase. If you lose hours making clips look consistent across a feed, Submagic's editing and caption tools repay their price faster.</p>
+    <p>Start with OpusClip's free plan to see whether automated clip selection matches your material. If it does but the clips look unfinished, Submagic is the upgrade for the finishing step.</p>
+
+    <div class="not-prose my-8 p-6 rounded-xl bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-900/10 dark:to-blue-900/10 border border-gray-200 dark:border-gray-700">
+      <p class="text-sm font-medium text-gray-900 dark:text-white mb-4">Try them</p>
+      <div class="flex flex-wrap items-center gap-3">
+        <AffiliateBtn slug="submagic" text="Try Submagic" loc="comparison-cta" />
+        <AffiliateBtn slug="opus-clip" text="Try OpusClip Free" loc="comparison-cta" />
+      </div>
+    </div>
+
+    <RelatedContent category="video" />
+    <p><em>Disclosure: Some links on this page are affiliate links. If you buy through them we may earn a commission at no extra cost to you. AI Zest is an independent publication and is not affiliated with, endorsed by, or sponsored by Submagic or OpusClip beyond participation in their affiliate programmes.</em></p>
+  </ArticleWrap>
+</BaseLayout>

@@ -43,6 +43,7 @@ export const COMPARISON_PAGES: ComparisonPage[] = [
   { slug: 'runway-vs-pika', label: 'Runway vs Pika', categories: ['video'], tools: ['runway', 'pika'] },
   { slug: 'invideo-vs-capcut', label: 'InVideo vs CapCut', categories: ['video'], tools: ['invideo', 'capcut'] },
   { slug: 'heygen-vs-synthesia', label: 'HeyGen vs Synthesia', categories: ['video'], tools: ['heygen', 'synthesia'] },
+  { slug: 'submagic-vs-opus-clip', label: 'Submagic vs OpusClip', categories: ['video'], tools: ['submagic', 'opus-clip'] },
   { slug: 'elevenlabs-vs-murf-vs-speechify', label: 'ElevenLabs vs Murf vs Speechify', categories: ['audio'], tools: ['elevenlabs', 'murf', 'speechify'] },
   { slug: 'descript-vs-podcastle-vs-veed', label: 'Descript vs Podcastle vs VEED', categories: ['audio', 'video'], tools: ['descript', 'podcastle', 'veed'] },
 

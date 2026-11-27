@@ -35,7 +35,7 @@ pricing_tiers:
       - "AI auto captions, free b-rolls and audio, text-based trimming"
       - "API access — 10 min/month"
   - name: "Pro"
-    price: "$39/mo ($23/mo billed yearly)"
+    price: "$39/mo ($19/mo billed yearly)"
     features:
       - "120 credits per member — 40 videos or 15 Magic Clips"
       - "Up to 5 min per video"
@@ -44,7 +44,7 @@ pricing_tiers:
       - "Publish and analytics for social accounts, brand kit"
       - "API access — 10 min/month"
   - name: "Business"
-    price: "$69/mo ($41/mo billed yearly)"
+    price: "$69/mo ($27/mo billed yearly)"
     features:
       - "300 credits per member — 100 videos or 37 Magic Clips"
       - "Up to 30 min per video, 4K and 60 FPS export"

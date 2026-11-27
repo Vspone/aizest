@@ -64,7 +64,7 @@ Windsurf's signature innovation is Cascade Flows — an agentic workflow system 
 
 ## Arena Mode
 
-Beyond Cascade Flows, Windsurf offers Arena mode — a unique feature that lets developers run multiple AI models side-by-side on the same task and compare their outputs in real time. Arena mode is particularly valuable for users who want to see how different approaches (e.g., a concise one-shot solution versus a more thorough, step-by-step refactoring) handle the same prompt. You can pick the winning output and promote it directly into your codebase, or merge insights from both to craft a hybrid solution. This model-agnostic approach gives Windsurf a flexibility that single-model editors lack, and it hints at Codeium's broader strategy of building an AI platform rather than just another editor.
+Beyond Cascade Flows, Windsurf offers Arena mode — a unique feature that lets developers run several AI models side by side and compare their outputs in real time. Arena mode is particularly valuable for users who want to see how different approaches (e.g., a concise one-shot solution versus a more thorough, step-by-step refactoring) handle an identical request. You can pick the winning output and promote it directly into your codebase, or merge insights from both to craft a hybrid solution. This model-agnostic approach gives Windsurf a flexibility that single-model editors lack, and it hints at Codeium's broader strategy of building an AI platform rather than just another editor.
 
 ## Deep Codebase Understanding
 
